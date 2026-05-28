@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Navin Dress Shop - Haute Couture Minimalist and luxury editorial fashion e-commerce experience for men, ladies, and kids."/>
+<title>Navin Dress Shop | Elegant Fashion</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "error-container": "#ffdad6",
+                    "on-background": "#1a1c1c",
+                    "primary-container": "#1b1b1b",
+                    "primary": "#000000",
+                    "on-primary-fixed": "#1b1b1b",
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-container": "#eeeeee",
+                    "surface-tint": "#5e5e5e",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-low": "#f3f3f3",
+                    "tertiary": "#000000",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-dim": "#dadada",
+                    "outline": "#7e7576",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c6c6c6",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary-container": "#848484",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e2e2e2",
+                    "inverse-surface": "#2f3131",
+                    "surface": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#838484",
+                    "on-surface": "#1a1c1c",
+                    "secondary-fixed": "#ffe088",
+                    "outline-variant": "#cfc4c5",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#e2e2e2",
+                    "background": "#f9f9f9",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-secondary-container": "#745c00",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "tertiary-container": "#1a1c1c",
+                    "secondary": "#735c00",
+                    "on-surface-variant": "#4c4546"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max-width": "1440px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Montserrat"],
+                    "label-uppercase": ["Hanken Grotesk"],
+                    "display-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "headline-lg": ["Montserrat"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-uppercase": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gold-underline {
+            position: relative;
+        }
+        .gold-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            background-color: #D4AF37;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .gold-underline:hover::after {
+            width: 100%;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4));
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        /* Custom Premium Toast styling */
+        #toast-notification {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background transition-colors duration-300">
+
+<!-- Global Premium Toast Notification drawer -->
+<div class="fixed bottom-8 left-8 z-[150] translate-y-10 opacity-0 pointer-events-none" id="toast-notification">
+    <div class="bg-primary text-white border border-secondary p-5 flex items-center gap-4 shadow-2xl rounded-none w-80">
+        <span class="material-symbols-outlined text-secondary" id="toast-icon">info</span>
+        <div class="flex-1 text-left">
+            <p class="font-label-uppercase text-label-uppercase text-secondary tracking-widest" id="toast-title">NOTIFICATION</p>
+            <p class="font-body-md text-body-md opacity-90 mt-1" id="toast-message"></p>
+        </div>
+    </div>
+</div>
+
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-surface-dim/85 backdrop-blur-md border-b border-outline-variant dark:border-outline h-20 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="cursor-pointer active:scale-95 transition-transform text-primary dark:text-on-primary-fixed" onclick="toggleDrawer()" id="btn-drawer-toggle">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg tracking-widest text-primary dark:text-primary-fixed">NAVINCURATION</h1>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-uppercase text-label-uppercase text-primary dark:text-primary-fixed border-b border-secondary" href="#home">HOME</a>
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant dark:text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#categories">COLLECTIONS</a>
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant dark:text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#offers">OFFERS</a>
+<a class="font-label-uppercase text-label-uppercase text-on-surface-variant dark:text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#contact">CONTACT</a>
+</div>
+<div class="flex items-center gap-6" id="auth-actions-header">
+    <!-- Auth controls will be dynamically injected here to prevent UI leakage and XSS -->
+    <button class="cursor-pointer active:scale-95 transition-transform text-on-surface-variant" onclick="toggleDarkMode()" id="btn-dark-mode">
+    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+    </button>
+    <button class="bg-primary text-white border border-secondary px-5 py-2 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300" onclick="openAuthModal()" id="btn-login-trigger">SIGN IN</button>
+</div>
+</header>
+
+<!-- Navigation Drawer (Sidebar) -->
+<div class="fixed inset-0 z-[60] hidden" id="drawer">
+<div class="absolute inset-0 bg-black/50" onclick="toggleDrawer()"></div>
+<aside class="relative h-full w-80 bg-surface dark:bg-surface-container-high shadow-md flex flex-col py-8 px-6 transition-transform -translate-x-full duration-300" id="drawer-content">
+<div class="flex justify-between items-center mb-12">
+<span class="font-display-lg text-headline-md text-primary">NAVINCURATION</span>
+<button class="material-symbols-outlined cursor-pointer" onclick="toggleDrawer()" id="btn-drawer-close">close</button>
+</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-4 p-4 text-primary dark:text-primary-fixed font-bold bg-surface-container-highest transition-colors font-label-uppercase text-label-uppercase" href="#new">
+<span class="material-symbols-outlined">auto_awesome</span> New Arrivals
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-uppercase text-label-uppercase" href="#categories">
+<span class="material-symbols-outlined">category</span> Collections
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-uppercase text-label-uppercase" href="#trending">
+<span class="material-symbols-outlined">trending_up</span> Bestsellers
+</a>
+<a class="flex items-center gap-4 p-4 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-uppercase text-label-uppercase" href="#offers">
+<span class="material-symbols-outlined">celebration</span> Festival Specials
+</a>
+<div id="drawer-admin-link"></div>
+</nav>
+</aside>
+</div>
+
+<main class="mt-20">
+<!-- Hero Section -->
+<section class="relative h-[751px] w-full flex items-center px-margin-mobile md:px-margin-desktop overflow-hidden" id="home">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" alt="A high-fashion editorial wide shot featuring a group of stylish models posing in a minimalist, sun-drenched industrial loft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfUP771YzMeMUlAlb9PIw0tDa6AtpWX381uNWRW7DcJ_UbExD7fixO8TO3GoC_IocQUqXL__V5n2SrfTp6ssvCIuYCZ9SqmZnnFfJX5EJyE0XvtEBMeGlTDWzQwVtoI2sZemKV3RGAxm8nvCI2Re0uzVRDX7v3_9iWlkoZ09uJ-RaZowYE3vRD71jZ9A6Gp2pv7cqRPMdErpILuQWK_RMMreVKQIeayDSkCwnV21ViCLMMKa3r2l6UOtEmO5UBk4eL-p3dLQqkwKs"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-2xl text-white">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Style for Everyone</h2>
+<p class="font-body-lg text-body-lg mb-10 opacity-90">Trendy and Stylish Dresses for Men, Ladies, and Kids. Redefining your fashion narrative with curated excellence.</p>
+<div class="flex flex-wrap gap-6">
+<a href="#categories" class="bg-primary text-white border border-secondary px-10 py-4 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300 text-center">Shop Now</a>
+<a href="#categories" class="border border-white text-white px-10 py-4 font-label-uppercase text-label-uppercase hover:bg-white hover:text-primary transition-all duration-300 text-center">Explore Collections</a>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-gutter items-center max-w-container-max-width mx-auto">
+<div class="order-2 md:order-1">
+<h3 class="font-headline-lg text-headline-lg mb-8 uppercase tracking-widest text-primary">Our Curated Heritage</h3>
+<p class="font-body-lg text-body-lg mb-6 text-on-surface-variant">At Navin Dress Shop, we believe fashion is the ultimate form of self-expression. Our latest trends are hand-selected to ensure they meet the highest standards of luxury and wearability.</p>
+<p class="font-body-lg text-body-lg mb-8 text-on-surface-variant">We source quality fabrics that breathe and move with you, maintaining affordable prices without compromising on the prestige of the garment. Our customer service is tailored to your unique needs.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 font-label-uppercase text-label-uppercase text-secondary">
+<span class="material-symbols-outlined">check_circle</span> Premium Fabric Selection
+</li>
+<li class="flex items-center gap-3 font-label-uppercase text-label-uppercase text-secondary">
+<span class="material-symbols-outlined">check_circle</span> Exclusive Designer Cuts
+</li>
+<li class="flex items-center gap-3 font-label-uppercase text-label-uppercase text-secondary">
+<span class="material-symbols-outlined">check_circle</span> Worldwide Fashion Shipping
+</li>
+</ul>
+</div>
+<div class="order-1 md:order-2">
+<img class="w-full aspect-[4/5] object-cover border border-outline-variant" alt="A close-up shot of high-quality fabric textures neatly arranged." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBimppM3uPJ1Z7fnhficXNrMsLbMSPhrsZK3FCWgmGWea6-8RZoIKdHhLTKiEsG3cY3efLaxSplQhbAwT-zHQ8Ez761xYQpws5lqEq_PynPsJXNIaLVO708cY2aVCNcIkfyLet3G6KuZWTIBzkorUvijISVyXwIj40sVQSIx2nZRuabKJR0C4zA0SVgZWKe8KNcS4xmk8al0ZswQAKvaj2wgVOwFbRQCLqib_dMGYHymn8jrnjP1LMW-rId-8TfP2mW9vuTnH8r96g"/>
+</div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop" id="categories">
+<div class="max-w-container-max-width mx-auto">
+<h3 class="font-headline-lg text-headline-lg text-center mb-16 uppercase tracking-widest text-primary">Discover the Collections</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Category Card 1 -->
+<div class="group bg-white dark:bg-surface-container-high border border-outline-variant overflow-hidden">
+<div class="relative overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="A sharp, minimalist portrait of a man in a sophisticated charcoal suit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5KnDIpnixVY9vpl2tXnzExahv94Z4FMUm0rdFLI2Fdd-FVzUkR5S_cASspajmimU218rYEuB_9jXjUx-OdQgtnRXI4VpybqepKqdvF8BwPDSPzLkIgJMGzjNR1mNrkZYXGa-Wsc_4sPCcmCwKLlqt8AhXZ0TJDJsHIXYLS3D7JKSpVgjbIlAs3-avM9qzfBlkN3DDZ_LVewOsO1t1IyobHnFXxA6zmXQ9ULgYvjx1qIaQXnecnmJqzkGPPhXTXmybHXyQ4hYgwJw"/>
+<span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 font-label-uppercase text-label-uppercase">Men's Wear</span>
+</div>
+<div class="p-8 text-center">
+<h4 class="font-headline-md text-headline-md mb-2 uppercase">Modern Tuxedo</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">$299.00</p>
+<button class="w-full py-3 border border-primary text-primary font-label-uppercase text-label-uppercase hover:bg-primary hover:text-white transition-all duration-300 cursor-pointer" onclick="openOrderModal('Modern Tuxedo', 299.00)">Order Now</button>
+</div>
+</div>
+<!-- Category Card 2 -->
+<div class="group bg-white dark:bg-surface-container-high border border-outline-variant overflow-hidden">
+<div class="relative overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="An elegant woman wearing a flowing evening gown in deep black." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHIpd4rx7yqPaiUVcrlY9DUCqfr6tdshnOUjM2AOJVv0bMEBc-N-NoPAwf-qbKh4X8Fv_GUb1lxzcrnbbrbWLKsollW5K7YbijFFSGSTEjjoIq-SgSajxArlf5lKz3Qm6PqTYt9zphwVPoNsmD5nbtOH4ojFFXbg8kNy0OrXvICO1KnQb4Ykt6FTGKd3Vm9GNM8t4tLrOR3Q8na0KmZvdKbJ3cpBNA8fL-ksZztxxiG-OYlOIKAMqOA5oS7PD3r07S6-G3iI6qGD8"/>
+<span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 font-label-uppercase text-label-uppercase">Ladies Wear</span>
+</div>
+<div class="p-8 text-center">
+<h4 class="font-headline-md text-headline-md mb-2 uppercase">Silk Evening Gown</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">$450.00</p>
+<button class="w-full py-3 border border-primary text-primary font-label-uppercase text-label-uppercase hover:bg-primary hover:text-white transition-all duration-300 cursor-pointer" onclick="openOrderModal('Silk Evening Gown', 450.00)">Order Now</button>
+</div>
+</div>
+<!-- Category Card 3 -->
+<div class="group bg-white dark:bg-surface-container-high border border-outline-variant overflow-hidden">
+<div class="relative overflow-hidden aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="A stylish young child dressed in miniature high-end casual wear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5ZpuPfR2WPcFAwWWE3ZT5Jg7HQf8OYxnSfGGnm9wVAWBj1aXnaCik5UjhKPAxc7Qf3r1JwjfUxYBcURAWoSiVeXFQaRglxwbzSxDaeFe-0vWGq2J_CRualhXEA5alqqfzluiQZ2BTOU3X_LwJAuZSrAhSKBNeLIE9-l7PxFkpl3vgOhAFT1oN1VW10t-HrUrbKBkjaVE4zvgjC1YrfTBcGGVthCX253Ttr_R9XCXNyq92ISzI2hQe8HwYyD927c-wRGWkTrUkkBk"/>
+<span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 font-label-uppercase text-label-uppercase">Kids Wear</span>
+</div>
+<div class="p-8 text-center">
+<h4 class="font-headline-md text-headline-md mb-2 uppercase">Junior Velvet Set</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">$120.00</p>
+<button class="w-full py-3 border border-primary text-primary font-label-uppercase text-label-uppercase hover:bg-primary hover:text-white transition-all duration-300 cursor-pointer" onclick="openOrderModal('Junior Velvet Set', 120.00)">Order Now</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Offers Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-primary text-white overflow-hidden" id="offers">
+<div class="max-w-container-max-width mx-auto flex flex-col md:flex-row gap-gutter">
+<div class="flex-1 p-12 border border-white/20 flex flex-col justify-center items-center text-center hover:bg-white/10 transition-colors">
+<h5 class="font-label-uppercase text-label-uppercase text-secondary mb-4">Limited Time Offer</h5>
+<h3 class="font-display-lg-mobile text-display-lg-mobile mb-6">FLAT 30% OFF</h3>
+<p class="font-body-md text-body-md opacity-80 mb-8">On all Spring/Summer 2024 Arrivals.</p>
+<a href="#categories" class="bg-white text-primary border border-secondary px-8 py-3 font-label-uppercase text-label-uppercase hover:bg-secondary-container transition-colors text-center">Shop Sale</a>
+</div>
+<div class="flex-1 p-12 border border-white/20 flex flex-col justify-center items-center text-center hover:bg-white/10 transition-colors">
+<h5 class="font-label-uppercase text-label-uppercase text-secondary mb-4">Festival Specials</h5>
+<h3 class="font-display-lg-mobile text-display-lg-mobile mb-6">BUY 2 GET 1</h3>
+<p class="font-body-md text-body-md opacity-80 mb-8">Exclusive deal on our traditional wear collection.</p>
+<a href="#categories" class="bg-white text-primary border border-secondary px-8 py-3 font-label-uppercase text-label-uppercase hover:bg-secondary-container transition-colors text-center">Explore Now</a>
+</div>
+</div>
+</section>
+
+<!-- Trending Collection -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto" id="trending">
+<h3 class="font-headline-lg text-headline-lg text-center mb-16 uppercase tracking-widest text-primary">Trending Now</h3>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Trending Item 1 -->
+<div class="group cursor-pointer" onclick="openOrderModal('Essential White Tee', 45.00)">
+<div class="aspect-[1/1] mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Essential White Tee flat lay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKIxBBpiZg8FeL6a1XH2NEHQu3r7WQEJssup91ofTDFJyn5ifElCcLkQs1J-ev3IA5F4ilmc19fJAfzxcDg8-I0IFypEDkthHse5JBiUWum9JXMh1VLz_hjfdj1n5bqO45uuOPXl_BrDT9xG0DVWaqFRDlZewWay0CKDcL5b0WohiDyO1DrapWQrDW7o1CVMLEE5q5jcQ756hYfUe_gJH8JXeBzwEBIGb7xoS8gEJmPfqonxsvs59FPcoGu6LDH-Cm8kInOydTxr4"/>
+</div>
+<p class="font-label-uppercase text-label-uppercase text-center mb-1">Essential White Tee</p>
+<p class="font-body-md text-body-md text-center text-on-surface-variant">$45.00</p>
+</div>
+<!-- Trending Item 2 -->
+<div class="group cursor-pointer" onclick="openOrderModal('Raw Indigo Denim', 115.00)">
+<div class="aspect-[1/1] mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Raw Indigo Denim jeans." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBolb7XhWsGhlf2qB-ZFKBjXyhAVeNwrqGzA3HEwGIsL89jjJ_NH_j9AgMbM6_FbW2vd4NPutgYxQBEwQcouJFfjQswfQ3tMR_MrSfwaKPKJtdYptkHtiARP_1_b_G_VZqR2RD_zCljR_7OHkkQ62jW30d9WlU6hd1rfAG95CS8L3nauIze15p4EadLtp1z_O_dJYKlvXjSdEOpBeROZzzH4v5zDamuF5gcivbPE4PgsikNAvkJIFu-6BzYMot4wFh9e8aOKj-y3as"/>
+</div>
+<p class="font-label-uppercase text-label-uppercase text-center mb-1">Raw Indigo Denim</p>
+<p class="font-body-md text-body-md text-center text-on-surface-variant">$115.00</p>
+</div>
+<!-- Trending Item 3 -->
+<div class="group cursor-pointer" onclick="openOrderModal('Golden Border Saree', 280.00)">
+<div class="aspect-[1/1] mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Golden Border Saree traditional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7-es9qj50E1F7dq6NX-QTjEFwSsC96hx2Gy2JWlFc3R6X5ef_AR0NnJGYM4vxgn7ApCFNtFZ9BauEPFKfhtRq29XSQ8BfJBvPWyXpjiHu0PqaZXW80xEvp62V2vu-pBU2Obq-xovLDP4eRwfVMrgyIsVZ-yRp9wMgh-rOLYnLHT4ggIV1hjNTVOUzu1M2NDzP1-M3ckuNBdAYUM5WyX56mL8nSVEhxOanRkBRBY8eTI5kGgeto8KHOxvF5p70_vjbaxJJk8DfPL4"/>
+</div>
+<p class="font-label-uppercase text-label-uppercase text-center mb-1">Golden Border Saree</p>
+<p class="font-body-md text-body-md text-center text-on-surface-variant">$280.00</p>
+</div>
+<!-- Trending Item 4 -->
+<div class="group cursor-pointer" onclick="openOrderModal('Party Gala Set', 550.00)">
+<div class="aspect-[1/1] mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Party Gala Set." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCraHKrmu7Th-mb5juUw1rGYicSpSRLxj36_VQAU40Knqq8Oz99tRWrdrwa25LhhCYEN0wfwq1EZ-DGrMvsrij9IfysdmVN3UAdUPBalUBOzA8vqJm9W8MdH3TegYtS1eQ1l4_kJiJBAJ-_rpCRn7L8_EQjMXNHwS5nJd8K8N4UgRCY5kowHnRWst3k0AWVbnxFYD7VqZB_NT5BmK5CjsEW_h4izU7gGcDTonYG8cE6vkJmiHgGDeNoVqcs5EynI5gxspxHg8JQkH0"/>
+</div>
+<p class="font-label-uppercase text-label-uppercase text-center mb-1">Party Gala Set</p>
+<p class="font-body-md text-body-md text-center text-on-surface-variant">$550.00</p>
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-section-gap bg-surface-container-high px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max-width mx-auto">
+<h3 class="font-headline-lg text-headline-lg text-center mb-16 uppercase tracking-widest text-primary">Voices of Style</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface p-10 border border-outline-variant">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8">"The quality of the silk dress I ordered is beyond words. It feels like wearing luxury itself. Truly the best curation I've seen."</p>
+<p class="font-label-uppercase text-label-uppercase font-bold">— Sarah J.</p>
+</div>
+<div class="bg-surface p-10 border border-outline-variant">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8">"Sharp suits and exceptional service. Navin V has a great eye for detail and tailoring. I'm a customer for life."</p>
+<p class="font-label-uppercase text-label-uppercase font-bold">— Michael Chen</p>
+</div>
+<div class="bg-surface p-10 border border-outline-variant">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic mb-8">"Found the perfect outfit for my daughter's birthday. Affordable but looked like designer wear. Highly recommended!"</p>
+<p class="font-label-uppercase text-label-uppercase font-bold">— Elena Rodriguez</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto" id="contact">
+<h3 class="font-headline-lg text-headline-lg text-center mb-16 uppercase tracking-widest text-primary">Get In Touch</h3>
+<div class="grid lg:grid-cols-2 gap-20">
+<div>
+<div class="mb-12">
+<h4 class="font-label-uppercase text-label-uppercase text-secondary mb-2">The Studio</h4>
+<p class="font-headline-md text-headline-md mb-4 uppercase">Navin V Selection</p>
+<div class="flex items-center gap-4 mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined">location_on</span>
+<p class="font-body-md text-body-md">123 Fashion Street, Boutique District, NY 10001</p>
+</div>
+<div class="flex items-center gap-4 mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined">call</span>
+<p class="font-body-md text-body-md">+91 9345055451</p>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+<p class="font-body-md text-body-md">nv399510@gmail.com</p>
+</div>
+</div>
+<div class="h-64 bg-surface-container border border-outline-variant relative">
+<img alt="Map placeholder" class="w-full h-full object-cover grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt-UL7g-7ApHxdS6_tR5ielk_YfcGQT6B_W3r32ksND1bS2bgvPzYhKLzw6NCErvF9OVnlNaH3rGdDoNoiPx5Aca9wXbb5W1wYVdfjC3QuznN1tc1JxVIKBgKJK4r697SMSGv4dkDWuih7GZLWosvc07qDQQhomN2DKGjypaQXnYEllcMgh-xOG-Gd5zn4I-JHqjEAplX2U4VQsXcFsAYa_R4Rhqs3SDJuKgy3sPgpAC1hCzQNyMh1453aJ4MMStLRHF7qdcna95A"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="bg-primary text-white border border-secondary px-6 py-2 font-label-uppercase text-label-uppercase">View on Google Maps</span>
+</div>
+</div>
+</div>
+<form class="space-y-8" onsubmit="handleContactSubmit(event)" id="contact-form">
+<div class="border-b border-primary py-2">
+<input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="YOUR NAME" type="text" id="contact-name" required />
+</div>
+<div class="border-b border-primary py-2">
+<input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="EMAIL ADDRESS" type="email" id="contact-email" required />
+</div>
+<div class="border-b border-primary py-2">
+<textarea class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="HOW CAN WE HELP?" rows="4" id="contact-message" required></textarea>
+</div>
+<button class="w-full bg-primary text-white border border-secondary py-4 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300 cursor-pointer" type="submit">Send Message</button>
+</form>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-tertiary-container text-on-primary-container dark:text-on-tertiary-container border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max-width mx-auto">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-primary mb-8">NAVINCURATION</h4>
+<p class="font-body-md text-body-md opacity-70">Exquisite tailoring and curated fashion trends for the modern individual.</p>
+</div>
+<div>
+<h5 class="font-label-uppercase text-label-uppercase text-on-primary mb-6">Quick Links</h5>
+<ul class="space-y-4 font-body-md text-body-md">
+<li><a class="hover:text-secondary-container transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-uppercase text-label-uppercase text-on-primary mb-6">Connect</h5>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-container">brand_awareness</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-container">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-container">share</span>
+</div>
+</div>
+<div>
+<h5 class="font-label-uppercase text-label-uppercase text-on-primary mb-6">Newsletter</h5>
+<div class="flex border-b border-outline-variant py-2">
+<input class="bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase w-full text-white" placeholder="ENTER EMAIL" type="text"/>
+<button class="material-symbols-outlined text-white">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="text-center py-8 border-t border-white/10 font-body-md text-body-md opacity-50">
+            © 2026 Navin Dress Shop. All Rights Reserved.
+        </div>
+</footer>
+
+<!-- WhatsApp Button -->
+<a class="fixed bottom-8 right-8 z-[70] bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" href="https://wa.me/919345055451" target="_blank" rel="noopener">
+<span class="material-symbols-outlined text-3xl">chat</span>
+</a>
+
+<!-- Order Modal -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-6" id="order-modal">
+<div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+<div class="relative bg-surface dark:bg-surface-container-high w-full max-w-md p-10 text-center border border-secondary shadow-2xl scale-90 opacity-0 transition-all duration-300" id="modal-content">
+    
+    <!-- Custom interactive order form -->
+    <div id="order-form-step">
+        <h3 class="font-headline-md text-headline-md mb-2 uppercase">Order Details</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Review your curation selection and finalize details.</p>
+        
+        <div class="border border-outline-variant p-4 text-left mb-6">
+            <p class="font-label-uppercase text-label-uppercase text-secondary" id="order-summary-product"></p>
+            <p class="font-body-lg text-body-lg font-bold text-primary dark:text-primary-fixed mt-1" id="order-summary-price"></p>
+        </div>
+
+        <form onsubmit="handleOrderSubmit(event)" class="space-y-6">
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="YOUR NAME" type="text" id="order-name" required />
+            </div>
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="EMAIL ADDRESS" type="email" id="order-email" required />
+            </div>
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="MEASUREMENTS & NOTES" type="text" id="order-notes" />
+            </div>
+            <button class="w-full bg-primary text-white py-4 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-colors cursor-pointer" type="submit">Place Order</button>
+        </form>
+    </div>
+
+    <!-- Success confirmation view -->
+    <div id="order-success-step" class="hidden">
+        <div class="w-20 h-20 bg-secondary-container text-primary rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+        <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-4 uppercase">Success!</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Your order request for <span class="font-bold text-primary dark:text-primary-fixed" id="product-name"></span> has been received successfully.</p>
+        <div class="bg-surface-container p-4 mb-8 text-left border-l-4 border-secondary">
+        <p class="font-label-uppercase text-label-uppercase text-secondary mb-2">Our Contact Details:</p>
+        <p class="font-body-md text-body-md">Navin V</p>
+        <p class="font-body-md text-body-md">+91 9345055451</p>
+        </div>
+        <button class="w-full bg-primary text-white py-4 font-label-uppercase text-label-uppercase hover:bg-secondary transition-colors cursor-pointer" onclick="closeModal()">Close</button>
+    </div>
+</div>
+</div>
+
+<!-- Auth Modal (Login / Register) -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-6" id="auth-modal">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAuthModal()"></div>
+    <div class="relative bg-surface dark:bg-surface-container-high w-full max-w-md p-10 text-center border border-secondary shadow-2xl scale-90 opacity-0 transition-all duration-300" id="auth-modal-content">
+        <!-- Close button -->
+        <button class="absolute top-4 right-4 text-primary dark:text-primary-fixed cursor-pointer" onclick="closeAuthModal()" id="btn-auth-close">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        
+        <!-- Tab headers -->
+        <div class="flex border-b border-outline-variant mb-8 justify-center gap-8">
+            <button class="font-label-uppercase text-label-uppercase pb-2 border-b-2 border-primary cursor-pointer transition-all" id="tab-login-btn" onclick="switchAuthTab('login')">LOGIN</button>
+            <button class="font-label-uppercase text-label-uppercase pb-2 border-b-2 border-transparent text-on-surface-variant cursor-pointer transition-all" id="tab-register-btn" onclick="switchAuthTab('register')">REGISTER</button>
+        </div>
+
+        <!-- Dynamic alert message inside modal -->
+        <div class="hidden mb-6 p-4 border text-left font-body-md text-body-md transition-all" id="auth-alert-box"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-6">
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="EMAIL ADDRESS" type="email" id="login-email" required />
+            </div>
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="PASSWORD" type="password" id="login-password" required />
+            </div>
+            <button class="w-full bg-primary text-white py-4 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300 cursor-pointer border border-secondary" type="submit">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-6 hidden">
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="EMAIL ADDRESS" type="email" id="register-email" required />
+            </div>
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="PASSWORD (MIN 8 CHARS)" type="password" id="register-password" required />
+            </div>
+            <div class="border-b border-primary py-2 text-left">
+                <input class="w-full bg-transparent border-none focus:ring-0 font-label-uppercase text-label-uppercase placeholder-on-surface-variant/50" placeholder="CONFIRM PASSWORD" type="password" id="register-confirm" required />
+            </div>
+            <button class="w-full bg-primary text-white py-4 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300 cursor-pointer border border-secondary" type="submit">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<script>
+        // Global variables
+        let selectedProduct = '';
+        let selectedPrice = 0.0;
+        let currentUser = null;
+
+        // Drawer
+        function toggleDrawer() {
+            const drawer = document.getElementById('drawer');
+            const content = document.getElementById('drawer-content');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                setTimeout(() => content.classList.remove('-translate-x-full'), 10);
+            } else {
+                content.classList.add('-translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('dark-mode-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerText = 'dark_mode';
+            } else {
+                html.classList.add('dark');
+                icon.innerText = 'light_mode';
+            }
+        }
+
+        // Premium Toast Notification
+        function showToast(title, message, isSuccess = true) {
+            const toast = document.getElementById('toast-notification');
+            const tIcon = document.getElementById('toast-icon');
+            const tTitle = document.getElementById('toast-title');
+            const tMsg = document.getElementById('toast-message');
+
+            tIcon.innerText = isSuccess ? 'check_circle' : 'error';
+            tTitle.textContent = title.toUpperCase();
+            tMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 4000);
+        }
+
+        // Order Modal workflow
+        function openOrderModal(product, price) {
+            selectedProduct = product;
+            selectedPrice = price;
+
+            const modal = document.getElementById('order-modal');
+            const content = document.getElementById('modal-content');
+            
+            document.getElementById('order-summary-product').textContent = product;
+            document.getElementById('order-summary-price').textContent = `$${price.toFixed(2)}`;
+
+            // Populate form values if user is logged in
+            if (currentUser) {
+                document.getElementById('order-email').value = currentUser.email;
+            } else {
+                document.getElementById('order-email').value = '';
+            }
+            document.getElementById('order-name').value = '';
+            document.getElementById('order-notes').value = '';
+
+            document.getElementById('order-form-step').classList.remove('hidden');
+            document.getElementById('order-success-step').classList.add('hidden');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('order-modal');
+            const content = document.getElementById('modal-content');
+            content.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        async function handleOrderSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('order-name').value;
+            const email = document.getElementById('order-email').value;
+            const notes = document.getElementById('order-notes').value;
+
+            try {
+                const response = await fetch('/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        product_name: selectedProduct,
+                        customer_name: name,
+                        email: email,
+                        notes: notes,
+                        total: selectedPrice
+                    })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    document.getElementById('product-name').textContent = selectedProduct;
+                    document.getElementById('order-form-step').classList.add('hidden');
+                    document.getElementById('order-success-step').classList.remove('hidden');
+                    showToast("Order Placed", "Your order has been submitted successfully!");
+                } else {
+                    showToast("Order Failed", result.error || "Could not place order.", false);
+                }
+            } catch (err) {
+                showToast("Network Error", "Unable to connect to the backend server.", false);
+            }
+        }
+
+        // Contact form submit workflow
+        async function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    document.getElementById('contact-form').reset();
+                    showToast("Message Sent", "Thank you for getting in touch with us!");
+                } else {
+                    showToast("Inquiry Failed", result.error || "Could not save message.", false);
+                }
+            } catch (err) {
+                showToast("Network Error", "Unable to submit your contact form.", false);
+            }
+        }
+
+        // Authentication Modal workflow
+        function openAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            const content = document.getElementById('auth-modal-content');
+            
+            document.getElementById('auth-alert-box').classList.add('hidden');
+            document.getElementById('login-form').reset();
+            document.getElementById('register-form').reset();
+            switchAuthTab('login');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            const content = document.getElementById('auth-modal-content');
+            content.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function switchAuthTab(tab) {
+            const logForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const logTab = document.getElementById('tab-login-btn');
+            const regTab = document.getElementById('tab-register-btn');
+            const alertBox = document.getElementById('auth-alert-box');
+
+            alertBox.classList.add('hidden');
+
+            if (tab === 'login') {
+                logForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                logTab.className = "font-label-uppercase text-label-uppercase pb-2 border-b-2 border-primary cursor-pointer transition-all";
+                regTab.className = "font-label-uppercase text-label-uppercase pb-2 border-b-2 border-transparent text-on-surface-variant cursor-pointer transition-all";
+            } else {
+                logForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                logTab.className = "font-label-uppercase text-label-uppercase pb-2 border-b-2 border-transparent text-on-surface-variant cursor-pointer transition-all";
+                regTab.className = "font-label-uppercase text-label-uppercase pb-2 border-b-2 border-primary cursor-pointer transition-all";
+            }
+        }
+
+        function showAuthAlert(message, isSuccess = false) {
+            const alertBox = document.getElementById('auth-alert-box');
+            alertBox.replaceChildren(); // Safely clear children (compliant with SKILL.md)
+            
+            const txt = document.createElement('span');
+            txt.textContent = message;
+            alertBox.appendChild(txt);
+
+            alertBox.className = isSuccess 
+                ? "mb-6 p-4 border border-secondary bg-surface-container text-left text-secondary font-body-md text-body-md"
+                : "mb-6 p-4 border border-error bg-error-container text-left text-error font-body-md text-body-md";
+            
+            alertBox.classList.remove('hidden');
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    showToast("Login Success", "Successfully authenticated user.");
+                    closeAuthModal();
+                    checkAuthState();
+                } else {
+                    showAuthAlert(result.error || "Authentication failed.");
+                }
+            } catch (err) {
+                showAuthAlert("Network connection error. Server unreachable.");
+            }
+        }
+
+        async function handleRegisterSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+
+            if (password !== confirm) {
+                showAuthAlert("Passwords do not match!");
+                return;
+            }
+            if (password.length < 8) {
+                showAuthAlert("Password must be at least 8 characters long!");
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    showAuthAlert("Account created successfully! Please sign in.", true);
+                    document.getElementById('register-form').reset();
+                    setTimeout(() => switchAuthTab('login'), 1500);
+                } else {
+                    showAuthAlert(result.error || "Registration failed.");
+                }
+            } catch (err) {
+                showAuthAlert("Network connection error. Server unreachable.");
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                if (response.ok) {
+                    showToast("Logout", "Successfully logged out.");
+                    currentUser = null;
+                    checkAuthState();
+                }
+            } catch (err) {
+                showToast("Logout Error", "Failed to clear server session.", false);
+            }
+        }
+
+        // Check user session and render layout accordingly
+        async function checkAuthState() {
+            const container = document.getElementById('auth-actions-header');
+            container.replaceChildren(); // Safely clear all items
+
+            // Add the persistent Dark Mode toggle button first
+            const darkBtn = document.createElement('button');
+            darkBtn.className = "cursor-pointer active:scale-95 transition-transform text-on-surface-variant";
+            darkBtn.setAttribute('onclick', 'toggleDarkMode()');
+            darkBtn.id = 'btn-dark-mode';
+            
+            const darkSpan = document.createElement('span');
+            darkSpan.className = "material-symbols-outlined";
+            darkSpan.id = "dark-mode-icon";
+            darkSpan.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+            darkBtn.appendChild(darkSpan);
+            container.appendChild(darkBtn);
+
+            const adminContainer = document.getElementById('drawer-admin-link');
+            adminContainer.replaceChildren(); // Safely clear sidebar link
+
+            try {
+                const response = await fetch('/api/me');
+                const state = await response.json();
+
+                if (state.authenticated) {
+                    currentUser = state.user;
+                    
+                    // Display welcoming username tag
+                    const userLabel = document.createElement('span');
+                    userLabel.className = "font-label-uppercase text-label-uppercase text-secondary tracking-widest";
+                    userLabel.textContent = state.user.email.split('@')[0].toUpperCase();
+                    container.appendChild(userLabel);
+
+                    // Add dashboard link in header if Admin
+                    if (state.user.role === 'admin') {
+                        const dashLink = document.createElement('a');
+                        dashLink.href = '/admin.html';
+                        dashLink.className = "bg-primary text-white border border-secondary px-4 py-2 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300 text-center";
+                        dashLink.textContent = "DASHBOARD";
+                        container.appendChild(dashLink);
+
+                        // Sidebar link
+                        const sideDash = document.createElement('a');
+                        sideDash.href = '/admin.html';
+                        sideDash.className = "flex items-center gap-4 p-4 text-secondary dark:text-secondary hover:bg-surface-container-low transition-colors font-label-uppercase text-label-uppercase";
+                        
+                        const sideDashSpan = document.createElement('span');
+                        sideDashSpan.className = "material-symbols-outlined";
+                        sideDashSpan.textContent = "dashboard";
+                        sideDash.appendChild(sideDashSpan);
+                        
+                        const sideDashText = document.createTextNode(" Admin Dashboard");
+                        sideDash.appendChild(sideDashText);
+                        adminContainer.appendChild(sideDash);
+                    }
+
+                    // Logout trigger
+                    const outBtn = document.createElement('button');
+                    outBtn.className = "border border-primary text-primary px-4 py-2 font-label-uppercase text-label-uppercase hover:bg-primary hover:text-white transition-all duration-300 cursor-pointer";
+                    outBtn.textContent = "LOGOUT";
+                    outBtn.setAttribute('onclick', 'handleLogout()');
+                    container.appendChild(outBtn);
+
+                } else {
+                    currentUser = null;
+                    // Standard Login modal trigger
+                    const logBtn = document.createElement('button');
+                    logBtn.className = "bg-primary text-white border border-secondary px-5 py-2 font-label-uppercase text-label-uppercase hover:bg-secondary-container hover:text-primary transition-all duration-300 cursor-pointer";
+                    logBtn.textContent = "SIGN IN";
+                    logBtn.setAttribute('onclick', 'openAuthModal()');
+                    container.appendChild(logBtn);
+                }
+            } catch (err) {
+                // If backend server is down, keep the login button offline gracefully
+                const logBtn = document.createElement('button');
+                logBtn.className = "bg-primary/50 text-white/50 border border-secondary/50 px-5 py-2 font-label-uppercase text-label-uppercase cursor-not-allowed";
+                logBtn.textContent = "OFFLINE";
+                container.appendChild(logBtn);
+            }
+        }
+
+        // Initialize state check
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthState();
+            
+            // Add scroll-appearance animations safely
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

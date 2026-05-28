@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="Navin Curation - Admin Portal. Exclusive minimalist store administration dashboard."/>
+<title>Admin Dashboard | NAVINCURATION</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#fed65b",
+                    "error-container": "#ffdad6",
+                    "on-background": "#1a1c1c",
+                    "primary-container": "#1b1b1b",
+                    "primary": "#000000",
+                    "on-primary-fixed": "#1b1b1b",
+                    "secondary-fixed-dim": "#e9c349",
+                    "surface-container": "#eeeeee",
+                    "surface-tint": "#5e5e5e",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-low": "#f3f3f3",
+                    "tertiary": "#000000",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-dim": "#dadada",
+                    "outline": "#7e7576",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c6c6c6",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary-container": "#848484",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e2e2e2",
+                    "inverse-surface": "#2f3131",
+                    "surface": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-container": "#838484",
+                    "on-surface": "#1a1c1c",
+                    "secondary-fixed": "#ffe088",
+                    "outline-variant": "#cfc4c5",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#e2e2e2",
+                    "background": "#f9f9f9",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-secondary-container": "#745c00",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "tertiary-container": "#1a1c1c",
+                    "secondary": "#735c00",
+                    "on-surface-variant": "#4c4546"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max-width": "1440px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Montserrat"],
+                    "label-uppercase": ["Hanken Grotesk"],
+                    "display-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "headline-lg": ["Montserrat"],
+                    "body-md": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-uppercase": ["12px", {"lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            min-height: 100dvh;
+        }
+        #toast-notification {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background transition-colors duration-300">
+
+<!-- Global Toast Notification -->
+<div class="fixed bottom-8 left-8 z-[150] translate-y-10 opacity-0 pointer-events-none" id="toast-notification">
+    <div class="bg-primary text-white border border-secondary p-5 flex items-center gap-4 shadow-2xl rounded-none w-80">
+        <span class="material-symbols-outlined text-secondary" id="toast-icon">info</span>
+        <div class="flex-1 text-left">
+            <p class="font-label-uppercase text-label-uppercase text-secondary tracking-widest" id="toast-title">NOTIFICATION</p>
+            <p class="font-body-md text-body-md opacity-90 mt-1" id="toast-message"></p>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-surface/85 dark:bg-surface-dim/85 backdrop-blur-md border-b border-outline-variant dark:border-outline h-20 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+    <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined text-secondary">admin_panel_settings</span>
+        <h1 class="font-headline-lg text-headline-lg tracking-widest text-primary dark:text-primary-fixed">ADMIN PORTAL</h1>
+    </div>
+    <div class="flex items-center gap-6">
+        <button class="cursor-pointer active:scale-95 transition-transform text-on-surface-variant" onclick="toggleDarkMode()" id="btn-dark-mode">
+            <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+        </button>
+        <a class="border border-primary text-primary px-5 py-2 font-label-uppercase text-label-uppercase hover:bg-primary hover:text-white transition-all duration-300 text-center" href="/index.html">VIEW SHOP</a>
+    </div>
+</header>
+
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+    
+    <!-- Title and User tag -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 border-b border-primary pb-6">
+        <div>
+            <h2 class="font-display-lg-mobile text-headline-lg uppercase tracking-widest text-primary dark:text-primary-fixed mb-1">Overview Dashboard</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Real-time business performance & custom curations monitoring.</p>
+        </div>
+        <div class="mt-4 md:mt-0 bg-surface-container border border-outline-variant px-5 py-3 font-label-uppercase text-label-uppercase text-secondary tracking-wider" id="admin-user-tag">
+            ADMINISTRATOR
+        </div>
+    </div>
+
+    <!-- Stats Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter mb-16">
+        <!-- Stat 1 -->
+        <div class="bg-white dark:bg-surface-container-high border border-outline-variant p-8 relative flex flex-col justify-between">
+            <p class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-6 tracking-widest">Total Sales Revenue</p>
+            <h3 class="font-display-lg-mobile text-display-lg-mobile font-bold text-secondary tracking-tighter" id="stat-revenue">$0.00</h3>
+            <div class="absolute top-8 right-8 text-secondary">
+                <span class="material-symbols-outlined text-3xl">payments</span>
+            </div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="bg-white dark:bg-surface-container-high border border-outline-variant p-8 relative flex flex-col justify-between">
+            <p class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-6 tracking-widest">Curation Orders</p>
+            <h3 class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed tracking-tighter" id="stat-orders">0</h3>
+            <div class="absolute top-8 right-8 text-primary dark:text-primary-fixed">
+                <span class="material-symbols-outlined text-3xl">shopping_bag</span>
+            </div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="bg-white dark:bg-surface-container-high border border-outline-variant p-8 relative flex flex-col justify-between">
+            <p class="font-label-uppercase text-label-uppercase text-on-surface-variant mb-6 tracking-widest">Customer Inquiries</p>
+            <h3 class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed tracking-tighter" id="stat-messages">0</h3>
+            <div class="absolute top-8 right-8 text-primary dark:text-primary-fixed">
+                <span class="material-symbols-outlined text-3xl">chat_bubble</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="flex border-b border-outline-variant mb-10 gap-8">
+        <button class="font-label-uppercase text-label-uppercase pb-3 border-b-2 border-primary cursor-pointer transition-all tracking-widest" id="tab-orders-btn" onclick="switchDashboardTab('orders')">ORDERS MANAGEMENT</button>
+        <button class="font-label-uppercase text-label-uppercase pb-3 border-b-2 border-transparent text-on-surface-variant cursor-pointer transition-all tracking-widest" id="tab-messages-btn" onclick="switchDashboardTab('messages')">CUSTOMER MESSAGES</button>
+    </div>
+
+    <!-- Orders Section -->
+    <section id="orders-dashboard-section" class="space-y-6">
+        <div class="flex justify-between items-center">
+            <h4 class="font-headline-md text-headline-md uppercase tracking-wider text-primary dark:text-primary-fixed">Client Placed Orders</h4>
+            <span class="font-label-uppercase text-label-uppercase opacity-75" id="orders-count-label">0 ORDERS TOTAL</span>
+        </div>
+        
+        <div class="overflow-x-auto border border-outline-variant bg-white dark:bg-surface-container-high">
+            <table class="w-full text-left border-collapse font-body-md text-body-md">
+                <thead>
+                    <tr class="border-b border-primary bg-surface-container-low dark:bg-surface-container font-label-uppercase text-label-uppercase tracking-wider">
+                        <th class="p-6">ID</th>
+                        <th class="p-6">Product Curation</th>
+                        <th class="p-6">Client Details</th>
+                        <th class="p-6">Custom Notes</th>
+                        <th class="p-6 text-right">Total</th>
+                        <th class="p-6 text-center">Status</th>
+                        <th class="p-6 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                    <!-- Loaded dynamically safely compliant with XSS guidelines -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section id="messages-dashboard-section" class="space-y-6 hidden">
+        <div class="flex justify-between items-center">
+            <h4 class="font-headline-md text-headline-md uppercase tracking-wider text-primary dark:text-primary-fixed">Customer Inquiries</h4>
+            <span class="font-label-uppercase text-label-uppercase opacity-75" id="messages-count-label">0 INQUIRIES TOTAL</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter" id="messages-cards-container">
+            <!-- Loaded dynamically safely compliant with XSS guidelines -->
+        </div>
+    </section>
+
+</main>
+
+<script>
+        // Global auth checking
+        async function verifyAuthorization() {
+            try {
+                const response = await fetch('/api/me');
+                const state = await response.json();
+                
+                if (!state.authenticated || state.user.role !== 'admin') {
+                    // Unauthorized - bounce back to shop landing page instantly
+                    window.location.replace('/index.html');
+                } else {
+                    document.getElementById('admin-user-tag').textContent = `ADMINISTRATOR: ${state.user.email.split('@')[0].toUpperCase()}`;
+                    loadDashboardData();
+                }
+            } catch (err) {
+                window.location.replace('/index.html');
+            }
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('dark-mode-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerText = 'dark_mode';
+            } else {
+                html.classList.add('dark');
+                icon.innerText = 'light_mode';
+            }
+        }
+
+        // Premium Toast Notification
+        function showToast(title, message, isSuccess = true) {
+            const toast = document.getElementById('toast-notification');
+            const tIcon = document.getElementById('toast-icon');
+            const tTitle = document.getElementById('toast-title');
+            const tMsg = document.getElementById('toast-message');
+
+            tIcon.innerText = isSuccess ? 'check_circle' : 'error';
+            tTitle.textContent = title.toUpperCase();
+            tMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 4000);
+        }
+
+        // Dashboard Tabs switching
+        function switchDashboardTab(tab) {
+            const ordSec = document.getElementById('orders-dashboard-section');
+            const msgSec = document.getElementById('messages-dashboard-section');
+            const ordBtn = document.getElementById('tab-orders-btn');
+            const msgBtn = document.getElementById('tab-messages-btn');
+
+            if (tab === 'orders') {
+                ordSec.classList.remove('hidden');
+                msgSec.classList.add('hidden');
+                ordBtn.className = "font-label-uppercase text-label-uppercase pb-3 border-b-2 border-primary cursor-pointer transition-all tracking-widest";
+                msgBtn.className = "font-label-uppercase text-label-uppercase pb-3 border-b-2 border-transparent text-on-surface-variant cursor-pointer transition-all tracking-widest";
+            } else {
+                ordSec.classList.add('hidden');
+                msgSec.classList.remove('hidden');
+                ordBtn.className = "font-label-uppercase text-label-uppercase pb-3 border-b-2 border-transparent text-on-surface-variant cursor-pointer transition-all tracking-widest";
+                msgBtn.className = "font-label-uppercase text-label-uppercase pb-3 border-b-2 border-primary cursor-pointer transition-all tracking-widest";
+            }
+        }
+
+        // Load metrics, orders, and messages
+        async function loadDashboardData() {
+            try {
+                // 1. Fetch Stats
+                const statsResponse = await fetch('/api/admin/stats');
+                const stats = await statsResponse.json();
+
+                document.getElementById('stat-revenue').textContent = `$${stats.total_revenue.toFixed(2)}`;
+                document.getElementById('stat-orders').textContent = stats.total_orders;
+                document.getElementById('stat-messages').textContent = stats.total_messages;
+
+                document.getElementById('orders-count-label').textContent = `${stats.total_orders} ORDERS TOTAL`;
+                document.getElementById('messages-count-label').textContent = `${stats.total_messages} INQUIRIES TOTAL`;
+
+                // 2. Fetch & Render Orders safely
+                const ordersResponse = await fetch('/api/admin/orders');
+                const orders = await ordersResponse.json();
+                renderOrders(orders);
+
+                // 3. Fetch & Render Messages safely
+                const messagesResponse = await fetch('/api/admin/messages');
+                const messages = await messagesResponse.json();
+                renderMessages(messages);
+
+            } catch (err) {
+                showToast("Data Sync Error", "Unable to pull statistics from server database.", false);
+            }
+        }
+
+        // Render Orders Table strictly compliant with vanilla JS DOM insertion (no innerHTML)
+        function renderOrders(orders) {
+            const tbody = document.getElementById('orders-table-body');
+            tbody.replaceChildren(); // Safe clear
+
+            if (orders.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.setAttribute('colspan', '7');
+                td.className = "p-8 text-center text-on-surface-variant italic";
+                td.textContent = "No curation orders have been submitted yet.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            // Reverse sort to show recent orders first
+            orders.slice().reverse().forEach(o => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-outline-variant hover:bg-surface-container-low transition-colors duration-200";
+
+                // ID
+                const tdId = document.createElement('td');
+                tdId.className = "p-6 font-bold text-primary dark:text-primary-fixed";
+                tdId.textContent = `#${o.id}`;
+                tr.appendChild(tdId);
+
+                // Product Curation name
+                const tdProd = document.createElement('td');
+                tdProd.className = "p-6 font-bold uppercase tracking-wider";
+                tdProd.textContent = o.product_name;
+                tr.appendChild(tdProd);
+
+                // Client Details
+                const tdClient = document.createElement('td');
+                tdClient.className = "p-6 text-left";
+                
+                const clientName = document.createElement('p');
+                clientName.className = "font-bold text-primary dark:text-primary-fixed";
+                clientName.textContent = o.customer_name;
+                tdClient.appendChild(clientName);
+                
+                const clientEmail = document.createElement('p');
+                clientEmail.className = "text-on-surface-variant text-sm mt-0.5";
+                clientEmail.textContent = o.email;
+                tdClient.appendChild(clientEmail);
+                
+                tr.appendChild(tdClient);
+
+                // Notes
+                const tdNotes = document.createElement('td');
+                tdNotes.className = "p-6 text-on-surface-variant max-w-xs truncate";
+                tdNotes.textContent = o.notes || "—";
+                tr.appendChild(tdNotes);
+
+                // Total
+                const tdTotal = document.createElement('td');
+                tdTotal.className = "p-6 text-right font-bold text-secondary";
+                tdTotal.textContent = `$${o.total.toFixed(2)}`;
+                tr.appendChild(tdTotal);
+
+                // Status pill
+                const tdStatus = document.createElement('td');
+                tdStatus.className = "p-6 text-center";
+                
+                const statusSpan = document.createElement('span');
+                statusSpan.textContent = o.status.toUpperCase();
+                
+                // Color codes
+                let statusClasses = "px-3 py-1 font-label-uppercase text-label-uppercase tracking-widest border ";
+                if (o.status === 'Pending') {
+                    statusClasses += "bg-yellow-50 text-yellow-700 border-yellow-300";
+                } else if (o.status === 'Processing') {
+                    statusClasses += "bg-blue-50 text-blue-700 border-blue-300";
+                } else if (o.status === 'Shipped') {
+                    statusClasses += "bg-purple-50 text-purple-700 border-purple-300";
+                } else if (o.status === 'Completed') {
+                    statusClasses += "bg-green-50 text-green-700 border-green-300";
+                } else {
+                    statusClasses += "bg-red-50 text-red-700 border-red-300";
+                }
+                statusSpan.className = statusClasses;
+                tdStatus.appendChild(statusSpan);
+                tr.appendChild(tdStatus);
+
+                // Action selector
+                const tdActions = document.createElement('td');
+                tdActions.className = "p-6 text-center";
+                
+                const select = document.createElement('select');
+                select.className = "bg-transparent border border-outline font-label-uppercase text-label-uppercase py-1.5 px-3 focus:ring-0 focus:border-secondary outline-none rounded-none cursor-pointer";
+                select.setAttribute('onchange', `updateOrderStatus(${o.id}, this.value)`);
+                
+                const statuses = ["Pending", "Processing", "Shipped", "Completed", "Cancelled"];
+                statuses.forEach(st => {
+                    const opt = document.createElement('option');
+                    opt.value = st;
+                    opt.textContent = st.toUpperCase();
+                    if (st === o.status) {
+                        opt.setAttribute('selected', 'selected');
+                    }
+                    select.appendChild(opt);
+                });
+                
+                tdActions.appendChild(select);
+                tr.appendChild(tdActions);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render Inquiries cards strictly compliant with XSS guidelines
+        function renderMessages(messages) {
+            const container = document.getElementById('messages-cards-container');
+            container.replaceChildren();
+
+            if (messages.length === 0) {
+                const div = document.createElement('div');
+                div.className = "col-span-full bg-white dark:bg-surface-container-high border border-outline-variant p-10 text-center text-on-surface-variant italic";
+                div.textContent = "No inquiries have been received yet.";
+                container.appendChild(div);
+                return;
+            }
+
+            messages.slice().reverse().forEach(m => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-surface-container-high border border-outline-variant p-8 text-left relative flex flex-col justify-between gap-6 hover:border-primary transition-all duration-300";
+
+                const topDiv = document.createElement('div');
+                
+                const nameTag = document.createElement('h5');
+                nameTag.className = "font-headline-md text-body-lg uppercase tracking-wider text-primary dark:text-primary-fixed font-bold mb-1";
+                nameTag.textContent = m.name;
+                topDiv.appendChild(nameTag);
+
+                const emailTag = document.createElement('p');
+                emailTag.className = "text-secondary font-label-uppercase text-label-uppercase tracking-wider";
+                emailTag.textContent = m.email.toUpperCase();
+                topDiv.appendChild(emailTag);
+
+                const timeTag = document.createElement('p');
+                timeTag.className = "text-on-surface-variant opacity-50 text-xs mt-1";
+                const dateStr = new Date(m.created_at).toLocaleString();
+                timeTag.textContent = `Received: ${dateStr}`;
+                topDiv.appendChild(timeTag);
+
+                card.appendChild(topDiv);
+
+                const msgBody = document.createElement('p');
+                msgBody.className = "font-body-md text-body-md text-on-surface-variant border-t border-outline-variant pt-4 italic leading-relaxed";
+                msgBody.textContent = `"${m.message}"`;
+                card.appendChild(msgBody);
+
+                container.appendChild(card);
+            });
+        }
+
+        // Update status API connection
+        async function updateOrderStatus(orderId, newStatus) {
+            try {
+                const response = await fetch('/api/admin/orders/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        order_id: orderId,
+                        status: newStatus
+                    })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    showToast("Status Updated", `Order #${orderId} is now marked as ${newStatus}.`);
+                    loadDashboardData();
+                } else {
+                    showToast("Update Failed", result.error || "Could not update order status.", false);
+                }
+            } catch (err) {
+                showToast("Network Error", "Unable to contact the server.", false);
+            }
+        }
+
+        // Verify auth on DOM ready
+        document.addEventListener('DOMContentLoaded', verifyAuthorization);
+    </script>
+</body></html>

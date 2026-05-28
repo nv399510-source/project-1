@@ -1,0 +1,72 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "email": "admin@navincuration.com",
+            "password_hash": "124124dfe23028178eadd527cf03b330eee8f73906ff40d3b4a80c0d08cde11a",
+            "salt": "9fc21cb7b69162ba2a3f9ca88136e345",
+            "role": "admin",
+            "created_at": "2026-05-28T07:47:51.770756"
+        },
+        {
+            "id": 2,
+            "email": "customer@navincuration.com",
+            "password_hash": "b445695513418172459c0be34ea0f4617a5936ff9623ebbfc284c27327736e01",
+            "salt": "bde62f22a9c4dfe95668990127c98e12",
+            "role": "customer",
+            "created_at": "2026-05-28T07:47:51.884408"
+        }
+    ],
+    "sessions": [],
+    "orders": [
+        {
+            "id": 1,
+            "user_id": null,
+            "product_name": "Silk Evening Gown",
+            "customer_name": "Alice Vance",
+            "email": "alice@example.com",
+            "notes": "Fitted size M, custom length",
+            "total": 450.0,
+            "status": "Pending",
+            "created_at": "2026-05-28T07:47:51.884408"
+        },
+        {
+            "id": 2,
+            "user_id": null,
+            "product_name": "Modern Tuxedo",
+            "customer_name": "Robert Sterling",
+            "email": "robert@example.com",
+            "notes": "No custom requirements",
+            "total": 299.0,
+            "status": "Processing",
+            "created_at": "2026-05-28T07:47:51.884408"
+        },
+        {
+            "id": 3,
+            "user_id": 2,
+            "product_name": "Junior Velvet Set",
+            "customer_name": "Customer Test",
+            "email": "customer@navincuration.com",
+            "notes": "Birthday gift wrapping",
+            "total": 120.0,
+            "status": "Completed",
+            "created_at": "2026-05-28T07:47:51.884408"
+        }
+    ],
+    "messages": [
+        {
+            "id": 1,
+            "name": "Jane Doe",
+            "email": "jane@example.com",
+            "message": "Hello, do you support bespoke tailoring for kids' weddings?",
+            "created_at": "2026-05-28T07:47:51.884408"
+        },
+        {
+            "id": 2,
+            "name": "Edward Jones",
+            "email": "edward@example.com",
+            "message": "Interested in bulk purchasing of the Raw Indigo Denim.",
+            "created_at": "2026-05-28T07:47:51.884408"
+        }
+    ]
+}
